@@ -1,0 +1,528 @@
+/* Zresetowanie domyślnych styli przeglądarki */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body 
+{
+    font-family: 'Roboto', sans-serif; /* Najlepiej podlinkować font Google, na razie domyślny */
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Zmienne kolorów - dla łatwej zmiany */
+:root {
+    --primary-color: #007bff; /* Akcent: Żywy Błękit */
+    --secondary-color: #212529; /* Ciemny Grafit */
+    --light-bg: #f8f9fa; /* Jasne tło */
+    --white: #fff;
+}
+/* ################### STYLIZACJA NAGŁÓWKA (MENU) ################### */
+
+.main-header {
+    background-color: var(--secondary-color);
+    color: var(--white);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    position: fixed; /* Menu przyklejone do góry */
+    width: 100%;
+    top: 0;
+    z-index: 1000; /* Zapewnia, że jest zawsze na wierzchu */
+}
+
+.logo a {
+    color: var(--primary-color);
+    font-size: 1.5em;
+    font-weight: 900;
+    text-decoration: none;
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+}
+
+.main-nav li {
+    margin-left: 25px;
+}
+
+.main-nav a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.main-nav a:hover {
+    color: var(--primary-color);
+}
+
+/* Dodajemy margines, aby treść nie chowała się pod przyklejonym menu */
+.hero-section {
+    margin-top: 65px; /* Musi odpowiadać wysokości menu */
+}
+
+/* Responsywność dla menu - układanie pionowe na małych ekranach */
+@media (max-width: 768px) {
+    .main-header {
+        flex-direction: column;
+        text-align: center;
+        padding: 10px 5%;
+    }
+    .main-nav ul {
+        margin-top: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .main-nav li {
+        margin: 5px 10px;
+    }
+    .hero-section {
+        margin-top: 100px; /* Większy margines dla większego menu */
+    }
+}
+/* ################### STYLIZACJA SEKCJI HERO ################### */
+
+.hero-section {
+    /* Użyj swojego obrazu tła - na razie zastępujemy go kolorem i tekstem */
+    background: var(--secondary-color); /* Na razie ciemne tło */
+    /* Gdy masz obraz tła, użyj: url('sciezka/do/twojego_zdjecia.jpg') center/cover no-repeat; */
+    height: 85vh; /* Wysokość ekranu */
+    display: flex;
+    align-items: center; 
+    color: var(--white);
+    padding: 0 5%;
+}
+
+.hero-content {
+    max-width: 650px;
+    padding: 20px 0;
+}
+
+.hero-content h1 {
+    font-size: 3.5em;
+    margin-bottom: 0.2em;
+    font-weight: 900;
+    line-height: 1.1;
+}
+
+.hero-content p {
+    font-size: 1.3em;
+    margin-bottom: 1.5em;
+    font-weight: 300;
+}
+
+/* Przyciski CTA */
+.btn {
+    display: inline-block;
+    padding: 15px 30px;
+    margin-right: 15px;
+    border-radius: 50px; /* Okrągłe przyciski dla nowoczesnego wyglądu */
+    text-decoration: none;
+    font-weight: 700;
+    transition: background-color 0.3s, transform 0.2s;
+    font-size: 1em;
+}
+
+.btn:hover {
+    transform: translateY(-2px); /* Delikatny efekt po najechaniu */
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--white);
+    border: none;
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--white);
+    border: 2px solid var(--white);
+}
+
+/* Styl dla widoków mobilnych - responsywność */
+@media (max-width: 768px) {
+    .hero-content h1 {
+        font-size: 2.5em;
+    }
+    .hero-content {
+        text-align: center;
+        margin: 0 auto;
+    }
+    .cta-buttons a {
+        display: block;
+        margin: 10px 0;
+    }
+}
+/* ################### STYLIZACJA SEKCJI KORZYŚCI ################### */
+
+.benefits-section {
+    padding: 80px 5%;
+    background-color: var(--light-bg); /* Używamy jasnego tła dla kontrastu */
+    text-align: center;
+}
+
+.benefits-section h2 {
+    font-size: 2.2em;
+    margin-bottom: 40px;
+    color: var(--secondary-color);
+}
+
+.benefits-grid {
+    display: flex;
+    justify-content: space-around;
+    gap: 30px;
+}
+
+.benefit-item {
+    flex-basis: 30%; /* Trzy kolumny */
+    padding: 20px;
+    background-color: var(--white);
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s;
+}
+
+.benefit-item:hover {
+    transform: translateY(-5px); /* Delikatny efekt uniesienia */
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+.icon {
+    font-size: 3em;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.benefit-item h3 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+/* Responsywność dla korzyści - układanie kolumn w pionie na małych ekranach */
+@media (max-width: 992px) {
+    .benefits-grid {
+        flex-direction: column;
+    }
+    .benefit-item {
+        flex-basis: 100%;
+        margin-bottom: 20px;
+    }
+}
+/* ################### STYLIZACJA SEKCJI OFERTA (CENNIK) ################### */
+
+.oferta-section {
+    padding: 80px 5%;
+    background-color: var(--white); /* Białe tło po sekcji korzyści */
+    text-align: center;
+}
+
+.oferta-section h2 {
+    font-size: 2.2em;
+    margin-bottom: 10px;
+    color: var(--secondary-color);
+}
+
+.section-subtitle {
+    font-size: 1.1em;
+    color: #666;
+    margin-bottom: 50px;
+}
+
+.cennik-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.kurs-card {
+    flex-basis: 30%;
+    padding: 30px;
+    background-color: var(--light-bg);
+    border-radius: 10px;
+    text-align: left;
+    transition: transform 0.3s;
+    position: relative;
+    border: 1px solid #ddd;
+}
+
+/* Wyróżniona Karta Ekspresowa */
+.kurs-card.featured {
+    border: 3px solid var(--primary-color);
+    transform: scale(1.05);
+    background-color: #e6f0ff; /* Lekko niebieskie tło dla wyróżnienia */
+}
+
+.label {
+    position: absolute;
+    top: -15px;
+    right: 15px;
+    background-color: red;
+    color: var(--white);
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-weight: 700;
+}
+
+.kurs-card h3 {
+    font-size: 1.5em;
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: var(--secondary-color);
+}
+
+.cena {
+    margin-bottom: 25px;
+}
+
+.kwota {
+    font-size: 2.5em;
+    font-weight: 900;
+    color: var(--primary-color);
+    display: block;
+}
+
+.szczegoly {
+    color: #666;
+    font-size: 0.9em;
+}
+
+.kurs-card ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 30px;
+}
+
+.kurs-card li {
+    padding: 8px 0;
+    border-bottom: 1px dashed #e0e0e0;
+}
+
+.kurs-card .btn-primary {
+    width: 100%;
+    text-align: center;
+}
+
+/* Responsywność dla cennika - układanie w pionie na małych ekranach */
+@media (max-width: 992px) {
+    .cennik-grid {
+        flex-direction: column;
+    }
+    .kurs-card {
+        flex-basis: 100%;
+        margin-bottom: 20px;
+    }
+    .kurs-card.featured {
+        transform: none; /* Wyłączamy skalowanie na mobilnym */
+    }
+}
+/* ################### STYLIZACJA SEKCJI KONTAKT/ZAPISY ################### */
+
+.contact-section {
+    padding: 80px 5%;
+    background-color: var(--secondary-color); /* Ciemne tło, aby sekcja się wyróżniała */
+    color: var(--white);
+    text-align: center;
+}
+
+.contact-section h2, .contact-section .section-subtitle {
+    color: var(--white);
+}
+
+.contact-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 50px;
+    margin-top: 40px;
+}
+
+.contact-form-container, .locations-container {
+    flex-basis: 48%;
+    text-align: left;
+    background-color: #383d42; /* Lekko jaśniejsze tło dla kolumn */
+    padding: 30px;
+    border-radius: 10px;
+}
+
+.contact-form-container h3, .locations-container h3 {
+    color: var(--primary-color);
+    margin-bottom: 25px;
+}
+
+/* Stylizacja Formularza */
+.contact-form input, .contact-form select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1em;
+}
+
+.contact-form button {
+    margin-top: 10px;
+    width: 100%;
+    padding: 15px;
+    border: none;
+    cursor: pointer;
+}
+
+/* Stylizacja Lokalizacji */
+.location-list h4 {
+    color: var(--white);
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-size: 1.1em;
+}
+
+.location-list p {
+    margin-bottom: 10px;
+    color: #ccc;
+}
+
+.location-list a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+.location-list a:hover {
+    text-decoration: underline;
+}
+
+/* Responsywność dla kontaktu - układanie w pionie na małych ekranach */
+@media (max-width: 768px) {
+    .contact-grid {
+        flex-direction: column;
+    }
+}
+/* ################### STYLIZACJA STOPKI ################### */
+
+.main-footer {
+    background-color: #1a1a1a; /* Bardzo ciemne tło */
+    color: #ccc;
+    padding: 40px 5% 15px;
+    font-size: 0.9em;
+}
+
+.footer-grid {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #333;
+}
+
+.footer-col {
+    flex-basis: 30%;
+}
+
+.footer-col h4 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    font-size: 1.1em;
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-col ul a {
+    color: #ccc;
+    text-decoration: none;
+    line-height: 1.8;
+}
+
+.footer-col ul a:hover {
+    color: var(--white);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 15px;
+}
+
+.footer-bottom a {
+    color: #ccc;
+    text-decoration: none;
+    margin: 0 10px;
+}
+.footer-bottom a:hover {
+    text-decoration: underline;
+}
+
+/* Responsywność Stopki */
+@media (max-width: 768px) {
+    .footer-grid {
+        flex-direction: column;
+        gap: 30px;
+        text-align: center;
+    }
+}
+/* ################### STYLIZACJA STOPKI ################### */
+
+.main-footer {
+    background-color: #1a1a1a; 
+    color: #ccc;
+    padding: 40px 5% 15px;
+    font-size: 0.9em;
+}
+
+.footer-grid {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #333;
+}
+
+.footer-col {
+    flex-basis: 30%;
+}
+
+.footer-col h4 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    font-size: 1.1em;
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-col ul a {
+    color: #ccc;
+    text-decoration: none;
+    line-height: 1.8;
+}
+
+.footer-col ul a:hover {
+    color: var(--white);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 15px;
+}
+
+.footer-bottom a {
+    color: #ccc;
+    text-decoration: none;
+    margin: 0 10px;
+}
+.footer-bottom a:hover {
+    text-decoration: underline;
+}
+
+/* Responsywność Stopki */
+@media (max-width: 768px) {
+    .footer-grid {
+        flex-direction: column;
+        gap: 30px;
+        text-align: center;
+    }
+}
